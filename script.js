@@ -23,11 +23,24 @@ function formatoTimestamp(d = new Date()) {
     return `${day}/${m}/${y} ${hh}:${mm}`;
 }
 
-// Convertir fecha ISO (yyyy-mm-dd) a dd/mm/yyyy
-function formatearFechaISOaDDMMYYYY(fechaISO) {
-    if (!fechaISO) return '';
-    const [yyyy, mm, dd] = fechaISO.split('-');
-    return `${dd}/${mm}/${yyyy}`;
+// Validar fecha en formato DD/MM/AAAA
+function esFechaValida(fecha) {
+    const regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+    const coincidencia = fecha.match(regex);
+
+    if (!coincidencia) return false;
+
+    const dia = Number(coincidencia[1]);
+    const mes = Number(coincidencia[2]);
+    const anio = Number(coincidencia[3]);
+
+    const fechaComprobacion = new Date(anio, mes - 1, dia);
+
+    return (
+        fechaComprobacion.getFullYear() === anio &&
+        fechaComprobacion.getMonth() === mes - 1 &&
+        fechaComprobacion.getDate() === dia
+    );
 }
 
 function val(id) {
@@ -110,16 +123,22 @@ reconstruirTabla();
 // Submit
 form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const values = fields.map(val);
 
-    // Convertir la fecha del producto a dd/mm/yyyy
-    values[3] = formatearFechaISOaDDMMYYYY(values[3]);
+    const values = fields.map(val);
 
     if (!validarObligatorios(values)) {
         alert('CÓDIGO, Bultos, Fecha y Pasillo son obligatorios.');
         return;
     }
 
+    // Validar formato y existencia de la fecha
+    if (!esFechaValida(values[3])) {
+        alert('Ingresá una fecha válida con el formato DD/MM/AAAA. Ejemplo: 26/11/2026.');
+        document.getElementById('fecha').focus();
+        return;
+    }
+
+    // Guardar directamente en formato DD/MM/AAAA
     agregarFila(values, true);
 
     // Limpiar campos (fecha y pasillo se mantienen)

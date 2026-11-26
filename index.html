@@ -10,10 +10,6 @@
     <link rel="shortcut icon" href="images/favicon.ico">
 </head>
 
-<script>
-    document.getElementById("btnFrescura")?.classList.add("active");
-</script>
-
 
 <body>
 <div class="menu-bar">
@@ -51,7 +47,7 @@
             </div>
             <div class="field">
                 <label for="fecha">Fecha <span class="req">*</span></label>
-                <input type="date" id="fecha" required>
+                <input type="text" id="fecha" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" pattern="[0-9]{2}/[0-9]{2}/[0-9]{4}" autocomplete="off" required>
             </div>
             <div class="field">
                 <label for="pasillo">Pasillo <span class="req">*</span></label>
