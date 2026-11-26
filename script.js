@@ -48,6 +48,29 @@ function val(id) {
     return (el && el.value) ? el.value.trim() : '';
 }
 
+// Formatear automáticamente la fecha DD/MM/AAAA
+const fechaInput = document.getElementById('fecha');
+
+fechaInput.addEventListener('input', () => {
+    // Obtener únicamente los números
+    let numeros = fechaInput.value.replace(/\D/g, '').slice(0, 8);
+
+    // Agregar las barras automáticamente
+    let fecha = numeros;
+
+    if (numeros.length > 2) {
+        fecha = numeros.slice(0, 2) + '/' + numeros.slice(2);
+    }
+
+    if (numeros.length > 4) {
+        fecha = numeros.slice(0, 2) + '/' +
+                numeros.slice(2, 4) + '/' +
+                numeros.slice(4);
+    }
+
+    fechaInput.value = fecha;
+});
+
 // Persistencia local
 const STORAGE_KEY = 'frescura_rows_v6';
 function cargarLocal() {
